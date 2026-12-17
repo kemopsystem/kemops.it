@@ -22,9 +22,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>CRM, automazioni e software su misura | KemOps</title>
   <link rel="icon" href="assets/images/favicon.png?v=20261118" sizes="32x32" type="image/png">
-  <link rel="stylesheet" href="assets/css/orbit.css">
+  <link rel="stylesheet" href="assets/css/orbit.css?v=20261217-clean-bg">
   <link rel="stylesheet" href="assets/css/orbit-b2b.css?v=20261118-alignment">
-  <link rel="stylesheet" href="assets/css/home-editorial.css?v=20261217-vectormark">
+  <link rel="stylesheet" href="assets/css/home-editorial.css?v=20261217-video-match">
   <script type="application/ld+json">{
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -67,9 +67,17 @@
       <div class="hero-viz" aria-hidden="true">
         <div class="kemops-logo-animation">
           <svg class="kemops-orbits" viewBox="0 0 720 320" aria-hidden="true" focusable="false">
-            <path class="kemops-orbit kemops-orbit-top" d="M 88 104 C 226 18, 497 14, 622 91" />
-            <path class="kemops-orbit kemops-orbit-bottom" d="M 632 216 C 484 296, 211 300, 88 221" />
-          </svg>
+              <defs>
+                <mask id="kemops-top-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="320">
+                  <path class="kemops-draw" d="M 175 91 C 272 43 438 17 555 27 C 622 33 659 56 645 84 C 638 98 623 108 605 116" />
+                </mask>
+                <mask id="kemops-bottom-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="320">
+                  <path class="kemops-draw kemops-draw-bottom" d="M 514 226 C 408 267 249 287 148 265 C 76 249 54 220 79 194 C 89 184 103 177 118 171" />
+                </mask>
+              </defs>
+              <path class="kemops-ribbon" d="M 175 91 C 272 43 438 17 555 27 C 622 33 659 56 645 84 C 638 98 623 108 605 116 C 630 92 631 73 608 61 C 531 21 330 48 175 91 Z" mask="url(#kemops-top-mask)" />
+              <path class="kemops-ribbon" d="M 514 226 C 408 267 249 287 148 265 C 76 249 54 220 79 194 C 89 184 103 177 118 171 C 91 192 94 216 135 233 C 221 269 385 250 514 226 Z" mask="url(#kemops-bottom-mask)" />
+            </svg>
           <span class="kemops-word">KemOps</span>
         </div>
       </div>
