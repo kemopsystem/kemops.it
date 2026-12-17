@@ -7,7 +7,7 @@
   background: #05080d;
 }
 .home-page .hero-grid, .home-page .hero-ambient { display: none; }
-.home-page .hero .hero-viz { display: flex; position: absolute; z-index: 1; inset: 20% 3% auto auto; width: min(520px, 34vw); height: auto; aspect-ratio: auto; align-items: center; justify-content: center; mask-image: none; }
+.home-page .hero .hero-viz { display: flex; position: absolute; z-index: 1; top: 50%; right: 3%; bottom: auto; left: auto; width: min(520px, 34vw); height: auto; aspect-ratio: auto; align-items: center; justify-content: center; mask-image: none; transform: translate3d(0, calc(-50% + var(--hero-viz-scroll, 0px)), 0); }
 .home-page .hero .kemops-anim { display: block; width: 100%; height: auto; max-width: 100%; }
 .home-page .hero-content { width: 100%; max-width: 1480px; margin-inline: auto; padding-top: 40px; }
 .home-page .hero-eyebrow { color: #b6c7cb; letter-spacing: .12em; }
@@ -80,7 +80,7 @@
 }
 @media (max-width: 640px) {
   .home-page .hero { min-height: 680px; flex-direction: column; justify-content: center; align-items: stretch; }
-  .home-page .hero .hero-viz { display: flex; position: relative; inset: auto; align-self: center; width: min(220px, 48vw); height: auto; aspect-ratio: auto; flex: 0 0 auto; margin: 0 auto 8px; }
+  .home-page .hero .hero-viz { display: flex; position: relative; inset: auto; align-self: center; width: min(220px, 48vw); height: auto; aspect-ratio: auto; flex: 0 0 auto; margin: 0 auto 8px; transform: none; }
   .home-page .hero-content { padding-top: 0; padding-bottom: 56px; }
   .home-page .hero h1 { font-size: clamp(42px, 10vw, 58px); }
   .home-page .hero-eyebrow { font-size: 9px; }

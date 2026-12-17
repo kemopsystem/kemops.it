@@ -157,7 +157,7 @@
     meter.style.width = `${Math.min(100, Math.max(0, (scrolled / available) * 100))}%`;
     header.classList.toggle('scrolled', scrolled > 30);
     if (!reduceMotion.matches && heroViz) {
-      heroViz.style.transform = `translate3d(0,${Math.min(130, scrolled * .12)}px,0)`;
+      heroViz.style.setProperty("--hero-viz-scroll", `${Math.min(130, scrolled * .12)}px`);
     }
     scrollPending = false;
   }
