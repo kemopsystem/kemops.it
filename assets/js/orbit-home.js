@@ -17,6 +17,85 @@
   const heroViz = $('.hero-viz');
   $('#year').textContent = String(new Date().getFullYear());
 
+  // Pixel reveal of the original logo artwork, following the reference video.
+  $$('.kemops-anim').forEach(cv => {
+    const img = new Image();
+    img.onload = () => {
+      const W = Math.min(img.naturalWidth, 900);
+      const H = Math.round(W * img.naturalHeight / img.naturalWidth);
+      const ctx = cv.getContext('2d', { alpha: true });
+      if (!ctx) return;
+      cv.width = W;
+      cv.height = H;
+      cv.style.width = cv.style.width || '100%';
+      ctx.drawImage(img, 0, 0, W, H);
+      let src;
+      try { src = ctx.getImageData(0, 0, W, H).data; } catch { return; }
+      const arcs = [], text = [];
+      for (let i = 0; i < src.length; i += 4) {
+        const r = src[i], g = src[i + 1], b = src[i + 2], a = src[i + 3];
+        const max = Math.max(r, g, b);
+        const alpha = a * max / 255;
+        if (alpha < 8 || max === 0) continue;
+        const k = 255 / max;
+        const p = { i, x: (i / 4) % W, y: Math.floor(i / 4 / W), r: r * k, g: g * k, b: b * k, a: alpha };
+        (g > r + 40 ? arcs : text).push(p);
+      }
+      if (!arcs.length || !text.length) return;
+      let x0 = W, x1 = 0, y0 = H, y1 = 0;
+      arcs.forEach(p => { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); });
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      arcs.forEach(p => {
+        const ang = (Math.atan2(p.y - cy, p.x - cx) * 180 / Math.PI + 360) % 360;
+        p.q = ((ang - (p.y < cy ? 195 : 15) + 360) % 360) / 175;
+      });
+      const ease = v => 1 - Math.pow(1 - Math.min(1, Math.max(0, v)), 3);
+      const out = ctx.createImageData(W, H);
+      const duration = 4.2;
+      function draw(elapsed) {
+        out.data.fill(0);
+        const t = elapsed % duration;
+        const sweep = ease(t / 1.3) * 1.08;
+        const q = ease((t - .7) / .8);
+        const shift = Math.round((1 - q) * W * .08);
+        const glint = (t - 1.9) / .8;
+        const put = (p, alpha, dx) => {
+          const x = p.x + dx;
+          if (alpha <= 0 || x < 0 || x >= W) return;
+          let { r, g, b } = p;
+          if (glint > 0 && glint < 1) {
+            const d = (x + p.y * .3 - glint * W * 1.5 + W * .1) / (W * .055);
+            const light = .6 * Math.exp(-d * d);
+            r += (255 - r) * light;
+            g += (255 - g) * light;
+            b += (255 - b) * light;
+          }
+          const i = p.i + dx * 4;
+          out.data[i] = r;
+          out.data[i + 1] = g;
+          out.data[i + 2] = b;
+          out.data[i + 3] = alpha;
+        };
+        arcs.forEach(p => put(p, p.a * Math.min(1, Math.max(0, (sweep - p.q) * 14)), 0));
+        text.forEach(p => put(p, p.a * q, shift));
+        ctx.putImageData(out, 0, 0);
+      }
+      let startedAt = null, raf = 0, visible = false;
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !raf) raf = requestAnimationFrame(step);
+        else if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+      });
+      function step(now) {
+        if (!visible) { raf = 0; return; }
+        startedAt ??= now;
+        draw((now - startedAt) / 1000);
+        raf = requestAnimationFrame(step);
+      }
+      observer.observe(cv);
+    };
+    img.src = cv.dataset.logo;
+  });
   // Responsive mobile navigation with accessible expanded state.
   function closeMenu() {
     menu.hidden = true;
