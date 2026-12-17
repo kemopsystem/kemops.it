@@ -35,10 +35,12 @@ document.addEventListener('keydown', event => {
 });
 
 const currentPage = location.pathname.split('/').pop() || 'index.html';
+const servicePages = new Set(['servizi.html', 'crm-automazione.html', 'app-software.html', 'ai.html']);
 nav?.querySelectorAll('a').forEach(link => {
-  if (link.getAttribute('href') === currentPage) {
+  const href = link.getAttribute('href');
+  if (href === currentPage || (href === 'servizi.html' && servicePages.has(currentPage) && currentPage !== 'servizi.html' && link.parentElement?.id === 'main-nav')) {
     link.classList.add('active');
-    link.setAttribute('aria-current', 'page');
+    if (href === currentPage) link.setAttribute('aria-current', 'page');
   }
 });
 
