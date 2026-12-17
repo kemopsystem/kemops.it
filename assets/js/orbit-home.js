@@ -21,7 +21,9 @@
   $$('.kemops-anim').forEach(cv => {
     const img = new Image();
     img.onload = () => {
-      const W = Math.min(img.naturalWidth, 900);
+      const displayWidth = cv.getBoundingClientRect().width || 520;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      const W = Math.min(img.naturalWidth, 900, Math.ceil(displayWidth * pixelRatio));
       const H = Math.round(W * img.naturalHeight / img.naturalWidth);
       const ctx = cv.getContext('2d', { alpha: true });
       if (!ctx) return;
@@ -80,7 +82,7 @@
         text.forEach(p => put(p, p.a * q, shift));
         ctx.putImageData(out, 0, 0);
       }
-      let startedAt = null, raf = 0, visible = false;
+      let startedAt = null, lastFrame = 0, raf = 0, visible = false;
       const observer = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         if (visible && !raf) raf = requestAnimationFrame(step);
@@ -89,7 +91,10 @@
       function step(now) {
         if (!visible) { raf = 0; return; }
         startedAt ??= now;
-        draw((now - startedAt) / 1000);
+        if (now - lastFrame >= 1000 / 30) {
+          draw((now - startedAt) / 1000);
+          lastFrame = now;
+        }
         raf = requestAnimationFrame(step);
       }
       observer.observe(cv);
