@@ -7,7 +7,7 @@
   background: #05080d;
 }
 .home-page .hero-grid, .home-page .hero-ambient { display: none; }
-.home-page .hero .hero-viz { display: flex; position: absolute; z-index: 1; top: 50%; right: 3%; bottom: auto; left: auto; width: min(520px, 34vw); height: auto; aspect-ratio: auto; align-items: center; justify-content: center; mask-image: none; transform: translate3d(0, calc(-50% + var(--hero-viz-scroll, 0px)), 0); }
+.home-page .hero .hero-viz { display: flex; position: absolute; z-index: 1; top: 50%; right: max(3%, calc((100% - 1480px) / 2)); bottom: auto; left: auto; width: min(520px, 34vw); height: auto; aspect-ratio: auto; align-items: center; justify-content: center; mask-image: none; transform: translate3d(0, calc(-50% + var(--hero-viz-scroll, 0px)), 0); }
 .home-page .hero .kemops-anim { display: block; width: 100%; height: auto; max-width: 100%; }
 .home-page .hero-content { width: 100%; max-width: 1480px; margin-inline: auto; padding-top: 40px; }
 .home-page .hero-eyebrow { color: #b6c7cb; letter-spacing: .12em; }
