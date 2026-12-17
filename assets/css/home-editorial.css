@@ -66,6 +66,10 @@
 .home-page .scenarios-disclaimer { color: #93a2a8; font-family: inherit; font-size: 14px; line-height: 1.6; }
 .home-page .contact-visual { display: none; }
 .home-page .reveal { opacity: 1; transform: none; transition: none; }
+@media (min-width: 2000px) {
+  .home-page .hero .hero-viz { right: max(15%, calc((100% - 1480px) / 2 + 120px)); }
+}
+
 @media (max-width: 800px) {
   .home-page .hero .hero-viz { display: none; }
   .home-page .hero { min-height: 700px; height: auto; }
