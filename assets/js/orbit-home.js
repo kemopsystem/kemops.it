@@ -246,6 +246,17 @@
           <div class="ai-core"><span>AI</span></div><div class="ai-flow-label left">INPUT / DATI</div>
           <div class="ai-flow-label right">OUTPUT / INSIGHT</div>
         </div>`)
+    },
+    {
+      title: 'E-commerce e siti web vetrina',
+      description: 'Realizziamo siti vetrina chiari e curati per raccontare la tua attivit\u00e0, e-commerce per presentare prodotti e gestire gli ordini. Progettiamo struttura e contenuti con attenzione a mobile, accessibilit\u00e0 e facilit\u00e0 d’uso.',
+      email: 'E-commerce e sito web vetrina',
+      stage: frame('online store', `
+        <div class="stage-storefront">
+          <div class="storefront-header"><b>IL TUO BRAND</b><span>COLLEZIONE&nbsp;&nbsp; CHI SIAMO&nbsp;&nbsp; CONTATTI</span><i>⌕</i></div>
+          <div class="storefront-hero"><small>UNA SELEZIONE PENSATA PER TE</small><strong>La qualità<br>si vede nei dettagli.</strong><span>Scopri la collezione</span></div>
+          <div class="storefront-products"><i></i><i></i><i></i></div>
+        </div>`)
     }
   ];
   let activeService = 0;

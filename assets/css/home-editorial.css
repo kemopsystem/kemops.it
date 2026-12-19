@@ -79,6 +79,7 @@
   .home-page .hero-actions { margin-top: 0; }
   .home-page .service-explorer { grid-template-columns: 1fr; }
   .home-page .service-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-page .service-tab:last-child { grid-column: 1 / -1; }
   .home-page .service-info { padding: 28px; }
   .home-page .scenario-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
