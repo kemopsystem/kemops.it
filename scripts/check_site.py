@@ -53,6 +53,8 @@ for name in PAGES:
         parsed = urlsplit(reference)
         local_name = unquote(parsed.path)
         target = ROOT / local_name if local_name else path
+        if target.is_dir():
+            target = target / 'index.html'
         if not target.is_file():
             errors.append(f'{name}: missing {reference}')
             continue
